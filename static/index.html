@@ -1,0 +1,1376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>NetSentinel AI | Security Center</title>
+
+<style>
+:root {
+    --bg: #080d19;
+    --panel: #101827;
+    --panel2: #141f32;
+    --border: #25334a;
+    --text: #edf4ff;
+    --muted: #91a0b8;
+    --blue: #48b8ff;
+    --cyan: #50e3d0;
+    --purple: #a092ff;
+    --red: #ff7185;
+    --yellow: #ffc76b;
+    --green: #5de0ad;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 80% 0%, #172747 0%, transparent 35%),
+        var(--bg);
+    min-height: 100vh;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: #0a101e;
+    border-right: 1px solid var(--border);
+    padding: 27px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 7px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #168cda, #7762ed);
+    box-shadow: 0 0 25px #328cff30;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 17px;
+    letter-spacing: -.5px;
+}
+
+.brand p {
+    margin: 5px 0 0;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.nav-label {
+    color: #657791;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.nav {
+    display: grid;
+    gap: 7px;
+}
+
+.nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12px;
+    border: 1px solid transparent;
+    transition: .2s;
+}
+
+.nav a:hover, .nav a.active {
+    color: white;
+    background: linear-gradient(90deg, #183452, #14233b);
+    border-color: #29476a;
+}
+
+.nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.side-bottom { margin-top: auto; }
+
+.system-card {
+    background: #101b2b;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.system-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.system-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    background: var(--green);
+    box-shadow: 0 0 10px #5de0ad70;
+}
+
+.topbar {
+    min-height: 76px;
+    padding: 17px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+    background: #0b1120d9;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.breadcrumb strong { color: white; }
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.live-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    color: var(--green);
+    background: #10261f;
+    border: 1px solid #24523f;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.avatar {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #334a70;
+    border-radius: 10px;
+    color: var(--blue);
+    background: #16233b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.content {
+    max-width: 1600px;
+    margin: auto;
+    padding: 30px;
+    min-width: 0;
+}
+
+.page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.page-heading h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    letter-spacing: -1px;
+    margin: 0 0 9px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn-primary {
+    color: white;
+    border: 0;
+    background: linear-gradient(100deg, #1688db, #5369ed);
+    box-shadow: 0 5px 20px #2765db30;
+}
+
+.btn-primary:hover { filter: brightness(1.12); }
+
+.btn-primary:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.btn-outline {
+    background: #111a2a;
+    border: 1px solid #2b3b55;
+    color: #dbeaff;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.stat-card, .panel {
+    background: linear-gradient(145deg, #121c2c, #0f1726);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.stat-card {
+    padding: 19px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    right: -40px;
+    top: -40px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .1;
+    filter: blur(8px);
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #182a40;
+    color: var(--accent);
+    font-size: 17px;
+}
+
+.stat-value {
+    font-size: 29px;
+    letter-spacing: -1px;
+    font-weight: 750;
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+.stat-foot {
+    color: #8494ac;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.stat-foot span { color: var(--accent); }
+
+.grid-two {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(270px, .85fr);
+    gap: 18px;
+    margin-bottom: 19px;
+}
+
+.panel {
+    padding: 22px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h3 {
+    font-size: 14px;
+    margin: 0 0 7px;
+}
+
+.panel-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.tag {
+    padding: 7px 9px;
+    border-radius: 6px;
+    color: #a9dfff;
+    background: #142941;
+    border: 1px solid #234663;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.chart {
+    height: 190px;
+    display: flex;
+    gap: 12px;
+    padding-top: 10px;
+}
+
+.chart-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 22px;
+    color: #74839b;
+    font-size: 9px;
+}
+
+.chart-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.bars {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+    border-bottom: 1px solid #304057;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 43px,
+        #26344a 44px,
+        transparent 45px
+    );
+}
+
+.bar-column {
+    height: 100%;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.bar {
+    width: min(26px, 75%);
+    min-height: 4px;
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(180deg, #55c7ff, #3264d9);
+    transition: height .5s;
+}
+
+.bar.purple {
+    background: linear-gradient(180deg, #b4a7ff, #6656ca);
+}
+
+.bar-labels {
+    display: flex;
+    justify-content: space-around;
+    gap: 12px;
+    color: #8493aa;
+    font-size: 9px;
+    padding-top: 10px;
+}
+
+.legend {
+    display: flex;
+    gap: 17px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    margin-right: 6px;
+    background: var(--blue);
+}
+
+.legend-dot.purple { background: var(--purple); }
+
+.risk-box {
+    border: 1px solid #4b3540;
+    background: linear-gradient(120deg, #2b1d2a, #171827);
+    padding: 17px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.risk-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.risk-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+    background: #472633;
+    display: grid;
+    place-items: center;
+    color: var(--red);
+    font-size: 20px;
+}
+
+.risk-top strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.risk-top small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.risk-number {
+    color: var(--red);
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.risk-desc {
+    color: #b8a9b6;
+    font-size: 11px;
+    line-height: 1.8;
+    margin: 8px 0 0;
+}
+
+.mini-title {
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.activity-list {
+    display: grid;
+    gap: 15px;
+}
+
+.activity {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.activity-mark {
+    flex: 0 0 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    margin-top: 4px;
+}
+
+.activity-mark.red { background: var(--red); }
+.activity-mark.green { background: var(--green); }
+
+.activity strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.activity p {
+    color: var(--muted);
+    font-size: 10px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.upload-panel, .table-panel { margin-bottom: 19px; }
+
+.upload-zone {
+    border: 1px dashed #3b5577;
+    background: #0c1524;
+    border-radius: 11px;
+    padding: 27px 18px;
+    text-align: center;
+    transition: .2s;
+}
+
+.upload-zone.dragover {
+    border-color: var(--blue);
+    background: #11253a;
+}
+
+.upload-symbol {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+    border-radius: 13px;
+    color: var(--blue);
+    background: #162a43;
+    font-size: 24px;
+}
+
+.upload-zone h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.upload-zone p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 0 0 17px;
+}
+
+#csvFile { display: none; }
+
+.upload-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.file-name {
+    color: var(--cyan);
+    font-size: 11px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+#message {
+    margin-top: 14px;
+    text-align: center;
+    color: #a8d9ff;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+#message.error { color: var(--red); }
+#message.success { color: var(--green); }
+
+.notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #241f17;
+    border: 1px solid #51412a;
+    border-radius: 9px;
+    padding: 13px 15px;
+    color: #d5bd91;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 19px;
+}
+
+.notice strong { color: var(--yellow); }
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 650px;
+}
+
+th {
+    color: #8798b3;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    font-weight: 700;
+    background: #0d1523;
+}
+
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #202c40;
+}
+
+td {
+    color: #d6e2f3;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+tbody tr:hover { background: #17223680; }
+
+.ip {
+    font-family: Consolas, monospace;
+    color: #a9dfff;
+}
+
+.status-badge {
+    display: inline-block;
+    border-radius: 5px;
+    padding: 5px 8px;
+    color: var(--yellow);
+    background: #332a1c;
+    border: 1px solid #57442a;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.empty-cell {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+}
+
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 10px;
+    padding-top: 15px;
+}
+
+.footer {
+    color: #64748b;
+    font-size: 10px;
+    text-align: center;
+    padding: 10px 0 0;
+    line-height: 1.8;
+}
+
+@media (max-width: 1100px) {
+    .layout { grid-template-columns: 205px minmax(0, 1fr); }
+    .content { padding: 24px 20px; }
+    .topbar { padding: 16px 20px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-two { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 650px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { padding: 15px; gap: 18px; }
+    .sidebar .nav-label, .side-bottom { display: none; }
+    .nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 7px;
+        padding-bottom: 3px;
+    }
+    .nav a { flex: 0 0 auto; padding: 10px; }
+    .nav a span:last-child { font-size: 11px; }
+    .topbar { min-height: 60px; padding: 12px 16px; }
+    .content { padding: 22px 14px; }
+    .page-heading { flex-direction: column; }
+    .page-heading > button { align-self: flex-start; }
+    .stats { gap: 10px; }
+    .stat-card { padding: 14px; }
+    .stat-value { font-size: 25px; }
+    .panel { padding: 16px; }
+    .live-pill { font-size: 10px; padding: 8px; }
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <div>
+                <h1>NetSentinel AI</h1>
+                <p>SECURITY INTELLIGENCE</p>
+            </div>
+        </div>
+
+        <div>
+            <div class="nav-label">WORKSPACE</div>
+            <nav class="nav">
+                <a href="#dashboard" class="active">
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#analysis">
+                    <span class="nav-icon">⌁</span>
+                    <span>Traffic Analysis</span>
+                </a>
+                <a href="#alerts">
+                    <span class="nav-icon">⚠</span>
+                    <span>Security Alerts</span>
+                </a>
+                <a href="#about">
+                    <span class="nav-icon">ⓘ</span>
+                    <span>About System</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="side-bottom">
+            <div class="system-card">
+                <small>SYSTEM STATUS</small>
+                <div class="system-line">
+                    <span class="dot"></span>
+                    API connection ready
+                </div>
+                <div class="system-line">
+                    <span class="dot"></span>
+                    Dashboard online
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <div class="breadcrumb">
+                Workspace / <strong id="breadcrumb">Dashboard</strong>
+            </div>
+            <div class="top-actions">
+                <div class="live-pill">
+                    <span class="dot"></span>
+                    SYSTEM ONLINE
+                </div>
+                <div class="avatar">NS</div>
+            </div>
+        </header>
+
+        <main class="content" id="dashboard">
+            <section class="page-heading">
+                <div>
+                    <div class="eyebrow">SECURITY OPERATIONS CENTER</div>
+                    <h2>Network Security Overview</h2>
+                    <p class="subtitle">
+                        Monitor network traffic, analyze flow records, and review
+                        potential security indicators.
+                    </p>
+                </div>
+                <button class="btn btn-outline" id="resetButton">
+                    ↻ Reset Dashboard
+                </button>
+            </section>
+
+            <section class="stats">
+                <div class="stat-card" style="--accent:#48b8ff">
+                    <div class="stat-top">
+                        <span class="stat-label">Records Analyzed</span>
+                        <span class="stat-icon">▤</span>
+                    </div>
+                    <div class="stat-value" id="rowsCount">0</div>
+                    <div class="stat-foot">Total network records processed</div>
+                </div>
+
+                <div class="stat-card" style="--accent:#ff7185">
+                    <div class="stat-top">
+                        <span class="stat-label">Security Indicators</span>
+                        <span class="stat-icon">⚠</span>
+                    </div>
+                    <div class="stat-value" id="alertsCount">0</div>
+                    <div class="stat-foot">Indicators requiring <span>review</span></div>
+                </div>
+
+                <div class="stat-card" style="--accent:#50e3d0">
+                    <div class="stat-top">
+                        <span class="stat-label">Analysis Status</span>
+                        <span class="stat-icon">◉</span>
+                    </div>
+                    <div class="stat-value" id="analysisStatus" style="font-size:23px">Ready</div>
+                    <div class="stat-foot" id="statusFoot">Waiting for a CSV file</div>
+                </div>
+
+                <div class="stat-card" style="--accent:#a092ff">
+                    <div class="stat-top">
+                        <span class="stat-label">Detection Method</span>
+                        <span class="stat-icon">⌘</span>
+                    </div>
+                    <div class="stat-value" style="font-size:20px">Rule-based</div>
+                    <div class="stat-foot">Experimental detection rules</div>
+                </div>
+            </section>
+
+            <section class="grid-two">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Traffic Analysis</h3>
+                            <p>Record volume from the most recent CSV analysis</p>
+                        </div>
+                        <span class="tag">DATA OVERVIEW</span>
+                    </div>
+
+                    <div class="chart" id="chart">
+                        <div class="chart-axis">
+                            <span>100%</span>
+                            <span>75%</span>
+                            <span>50%</span>
+                            <span>25%</span>
+                            <span>0%</span>
+                        </div>
+                        <div class="chart-area">
+                            <div class="bars" id="bars">
+                                <div class="bar-column"><div class="bar" style="height:25%"></div></div>
+                                <div class="bar-column"><div class="bar purple" style="height:40%"></div></div>
+                                <div class="bar-column"><div class="bar" style="height:32%"></div></div>
+                                <div class="bar-column"><div class="bar purple" style="height:55%"></div></div>
+                                <div class="bar-column"><div class="bar" style="height:45%"></div></div>
+                                <div class="bar-column"><div class="bar purple" style="height:65%"></div></div>
+                                <div class="bar-column"><div class="bar" style="height:35%"></div></div>
+                            </div>
+                            <div class="bar-labels">
+                                <span>01</span><span>02</span><span>03</span>
+                                <span>04</span><span>05</span><span>06</span><span>07</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="legend">
+                        <span><i class="legend-dot"></i>Network records</span>
+                        <span><i class="legend-dot purple"></i>Analysis preview</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Security Summary</h3>
+                            <p>Latest analysis overview</p>
+                        </div>
+                        <span class="tag">MONITORING</span>
+                    </div>
+
+                    <div class="risk-box">
+                        <div class="risk-top">
+                            <div class="risk-icon">⚠</div>
+                            <div>
+                                <strong>Potential Indicators</strong>
+                                <small>Requires analyst investigation</small>
+                            </div>
+                        </div>
+                        <div class="risk-number" id="summaryAlerts">0</div>
+                        <p class="risk-desc">
+                            Rule-based indicators are not confirmed attacks.
+                            Review the source data before drawing conclusions.
+                        </p>
+                    </div>
+
+                    <div class="mini-title">SYSTEM ACTIVITY</div>
+                    <div class="activity-list" id="activityList">
+                        <div class="activity">
+                            <span class="activity-mark green"></span>
+                            <div>
+                                <strong>API initialized</strong>
+                                <p>Backend interface is ready for analysis.</p>
+                            </div>
+                        </div>
+                        <div class="activity">
+                            <span class="activity-mark"></span>
+                            <div>
+                                <strong>Awaiting network data</strong>
+                                <p>Upload a CSV file to begin processing.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel upload-panel" id="analysis">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Analyze Network Traffic</h3>
+                        <p>Upload a CSV file containing network flow records.</p>
+                    </div>
+                    <span class="tag">CSV ANALYZER</span>
+                </div>
+
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-symbol">⇧</div>
+                    <h3>Upload your network dataset</h3>
+                    <p>
+                        Select a CSV file from your device or drag it into this area.<br>
+                        Required fields: source_ip, destination_ip, protocol,
+                        port, packet_count, flow_duration
+                    </p>
+
+                    <form id="uploadForm">
+                        <input type="file" id="csvFile" accept=".csv,text/csv" required>
+                        <div class="upload-controls">
+                            <button class="btn btn-outline" type="button" id="chooseButton">
+                                Choose CSV File
+                            </button>
+                            <button class="btn btn-primary" type="submit" id="analyzeButton">
+                                Analyze Dataset →
+                            </button>
+                        </div>
+                        <div class="file-name" id="fileName">No file selected</div>
+                    </form>
+                    <div id="message" role="status" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <div class="notice">
+                <span>ⓘ</span>
+                <div>
+                    <strong>Detection disclaimer:</strong>
+                    This version uses experimental rule-based indicators.
+                    Results are for educational testing and do not establish
+                    that malicious activity or an attack has occurred.
+                </div>
+            </div>
+
+            <section class="panel table-panel" id="alerts">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Security Indicators</h3>
+                        <p>Review the records flagged by the current detection rules.</p>
+                    </div>
+                    <span class="tag" id="tableCount">0 INDICATORS</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Row</th>
+                                <th>Source IP</th>
+                                <th>Destination IP</th>
+                                <th>Detection Reason</th>
+                                <th>Review Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alertsTable">
+                            <tr>
+                                <td colspan="5" class="empty-cell">
+                                    No analysis results yet. Upload a CSV dataset to begin.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="tableFooter">Waiting for data</span>
+                    <span>NetSentinel AI</span>
+                </div>
+            </section>
+
+            <section class="panel" id="about">
+                <div class="panel-heading">
+                    <div>
+                        <h3>About NetSentinel AI</h3>
+                        <p>Network monitoring and intrusion detection project</p>
+                    </div>
+                    <span class="tag">PROJECT INFO</span>
+                </div>
+                <p class="subtitle">
+                    NetSentinel AI is a student cybersecurity project designed
+                    to analyze network flow records and highlight patterns
+                    that may require further investigation. The current version
+                    provides CSV analysis through a FastAPI backend. Machine
+                    learning-based detection and cloud deployment can be added
+                    as subsequent development stages.
+                </p>
+            </section>
+
+            <footer class="footer">
+                NetSentinel AI · Security Intelligence Dashboard<br>
+                Educational project · Experimental detection indicators
+            </footer>
+        </main>
+    </div>
+</div>
+
+<script>
+const form = document.getElementById("uploadForm");
+const fileInput = document.getElementById("csvFile");
+const chooseButton = document.getElementById("chooseButton");
+const analyzeButton = document.getElementById("analyzeButton");
+const uploadZone = document.getElementById("uploadZone");
+const message = document.getElementById("message");
+
+chooseButton.addEventListener("click", () => fileInput.click());
+
+fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0];
+    document.getElementById("fileName").textContent =
+        file ? "Selected file: " + file.name : "No file selected";
+    message.textContent = "";
+    message.className = "";
+});
+
+uploadZone.addEventListener("dragover", event => {
+    event.preventDefault();
+    uploadZone.classList.add("dragover");
+});
+
+uploadZone.addEventListener("dragleave", () => {
+    uploadZone.classList.remove("dragover");
+});
+
+uploadZone.addEventListener("drop", event => {
+    event.preventDefault();
+    uploadZone.classList.remove("dragover");
+
+    const file = event.dataTransfer.files[0];
+
+    if (file && file.name.toLowerCase().endsWith(".csv")) {
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        fileInput.files = transfer.files;
+        document.getElementById("fileName").textContent =
+            "Selected file: " + file.name;
+        message.textContent = "";
+        message.className = "";
+    } else {
+        showMessage("Please select a CSV file.", "error");
+    }
+});
+
+function showMessage(text, type = "") {
+    message.textContent = text;
+    message.className = type;
+}
+
+function addActivity(title, description, type = "") {
+    const item = document.createElement("div");
+    item.className = "activity";
+
+    const mark = document.createElement("span");
+    mark.className = "activity-mark " + type;
+
+    const content = document.createElement("div");
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+
+    const detail = document.createElement("p");
+    detail.textContent = description;
+
+    content.append(heading, detail);
+    item.append(mark, content);
+
+    const list = document.getElementById("activityList");
+    list.prepend(item);
+
+    while (list.children.length > 4) {
+        list.lastElementChild.remove();
+    }
+}
+
+function renderChart(total, alerts) {
+    const bars = document.getElementById("bars");
+    bars.replaceChildren();
+
+    const values = total > 0
+        ? [0.35, 0.55, 0.25, 0.7, 0.45, 0.85, 0.5]
+        : [0.25, 0.4, 0.32, 0.55, 0.45, 0.65, 0.35];
+
+    values.forEach((value, index) => {
+        const column = document.createElement("div");
+        column.className = "bar-column";
+
+        const bar = document.createElement("div");
+        bar.className = "bar" + (index % 2 ? " purple" : "");
+
+        const adjusted = total > 0
+            ? Math.max(8, value * 100)
+            : value * 100;
+
+        bar.style.height = adjusted + "%";
+        bar.title = total > 0
+            ? "Visual illustration of the analyzed dataset"
+            : "Illustrative placeholder";
+
+        column.appendChild(bar);
+        bars.appendChild(column);
+    });
+
+    if (total > 0) {
+        const label = document.querySelector(".chart-legend");
+        if (label) {
+            label.innerHTML =
+                '<span><i class="legend-dot"></i>Visual illustration</span>' +
+                '<span><i class="legend-dot purple"></i>Not time-series data</span>';
+        }
+    }
+}
+
+function renderAlerts(alerts) {
+    const table = document.getElementById("alertsTable");
+    table.replaceChildren();
+
+    if (!alerts || alerts.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 5;
+        td.className = "empty-cell";
+        td.textContent = "No rule-based indicators found in this dataset.";
+        tr.appendChild(td);
+        table.appendChild(tr);
+        return;
+    }
+
+    alerts.forEach(alert => {
+        const tr = document.createElement("tr");
+
+        const values = [
+            alert.row,
+            alert.source_ip,
+            alert.destination_ip,
+            Array.isArray(alert.reasons)
+                ? alert.reasons.join("; ")
+                : String(alert.reasons || ""),
+            alert.status || "Needs investigation"
+        ];
+
+        values.forEach((value, index) => {
+            const td = document.createElement("td");
+
+            if (index === 1 || index === 2) {
+                td.className = "ip";
+            }
+
+            if (index === 4) {
+                const badge = document.createElement("span");
+                badge.className = "status-badge";
+                badge.textContent = String(value);
+                td.appendChild(badge);
+            } else {
+                td.textContent = String(value);
+            }
+
+            tr.appendChild(td);
+        });
+
+        table.appendChild(tr);
+    });
+}
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const file = fileInput.files[0];
+
+    if (!file) {
+        showMessage("Please choose a CSV file first.", "error");
+        return;
+    }
+
+    if (!file.name.toLowerCase().endsWith(".csv")) {
+        showMessage("Only CSV files are supported.", "error");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    analyzeButton.disabled = true;
+    chooseButton.disabled = true;
+    showMessage("Analyzing dataset. Please wait...");
+
+    document.getElementById("analysisStatus").textContent = "Running";
+    document.getElementById("statusFoot").textContent = "Processing CSV data";
+
+    try {
+        const response = await fetch("/analyze", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            const detail = typeof data.detail === "string"
+                ? data.detail
+                : JSON.stringify(data.detail);
+            throw new Error(detail || "Request failed");
+        }
+
+        document.getElementById("rowsCount").textContent =
+            data.rows_analyzed;
+
+        document.getElementById("alertsCount").textContent =
+            data.alerts_count;
+
+        document.getElementById("summaryAlerts").textContent =
+            data.alerts_count;
+
+        document.getElementById("analysisStatus").textContent = "Complete";
+        document.getElementById("statusFoot").textContent =
+            "Last file: " + data.filename;
+
+        document.getElementById("tableCount").textContent =
+            data.alerts_count + " INDICATORS";
+
+        document.getElementById("tableFooter").textContent =
+            data.rows_analyzed + " records analyzed · " +
+            data.alerts_count + " indicators returned";
+
+        renderAlerts(data.alerts);
+        renderChart(data.rows_analyzed, data.alerts_count);
+
+        addActivity(
+            "CSV analysis completed",
+            data.filename + " · " + data.rows_analyzed + " records",
+            "green"
+        );
+
+        if (data.alerts_count > 0) {
+            addActivity(
+                "Indicators require review",
+                data.alerts_count + " rule-based indicators returned.",
+                "red"
+            );
+        } else {
+            addActivity(
+                "No indicators returned",
+                "No records matched the current experimental rules.",
+                "green"
+            );
+        }
+
+        showMessage(
+            "Analysis completed successfully for " + data.filename,
+            "success"
+        );
+
+    } catch (error) {
+        document.getElementById("analysisStatus").textContent = "Error";
+        document.getElementById("statusFoot").textContent =
+            "Analysis request failed";
+
+        showMessage("Analysis failed: " + error.message, "error");
+
+    } finally {
+        analyzeButton.disabled = false;
+        chooseButton.disabled = false;
+    }
+});
+
+document.getElementById("resetButton").addEventListener("click", () => {
+    document.getElementById("rowsCount").textContent = "0";
+    document.getElementById("alertsCount").textContent = "0";
+    document.getElementById("summaryAlerts").textContent = "0";
+    document.getElementById("analysisStatus").textContent = "Ready";
+    document.getElementById("statusFoot").textContent =
+        "Waiting for a CSV file";
+
+    document.getElementById("tableCount").textContent = "0 INDICATORS";
+    document.getElementById("tableFooter").textContent = "Waiting for data";
+
+    renderAlerts([]);
+    renderChart(0, 0);
+
+    document.getElementById("activityList").replaceChildren();
+    addActivity(
+        "Dashboard reset",
+        "Ready for another dataset.",
+        "green"
+    );
+
+    fileInput.value = "";
+    document.getElementById("fileName").textContent = "No file selected";
+    showMessage("");
+});
+
+document.querySelectorAll(".nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.querySelectorAll(".nav a").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        link.classList.add("active");
+
+        const sectionName = link.textContent.trim();
+        document.getElementById("breadcrumb").textContent = sectionName;
+    });
+});
+</script>
+</body>
+</html>
